@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trivial Pro – LEGER Isabelle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: plateau télé du vendredi soir, joyeux, lisible au fond de la classe
+   IDEA: un vrai plateau de Trivial projeté, une filière = un jeu de cartes
+   PICTURE: le plateau 7×7 et ses cases de couleur sont l'image principale
+   COLOUR and TYPE: encre pétrole profonde, 6 couleurs de catégories, corail en accent ; Fredoka + Nunito
+   LAYOUT: barre haute fine, plateau à gauche, scores à droite ; pile sous 900px */
+:root{color-scheme:dark;--bg:#0a2630;--bg2:#0f3542;--panel:#134553;--line:#2a6474;--ink:#f2f8f7;--mute:#a9c6c9;--acc:#ff6b57;--ok:#2ed47a;--ko:#ff4d5e;--F:Fredoka,Nunito,system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1200px 700px at 70% -10%,#16505f 0%,transparent 60%),var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--F);font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px;background:var(--panel)}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+ <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l2 5-2.2 1.3a11 11 0 0 0 5.9 5.9L16 13l5 2v3a2 2 0 0 1-2 2A17 17 0 0 1 4 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+ <symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4.5 17a7.5 7.5 0 0 1 15 0z"/><path d="M2.5 20.5h19M12 9.5V7M10 6.5h4"/></g></symbol>
+ <symbol id="i-alert" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 22 20H2z"/><path d="M12 10v4M12 17v.3"/></g></symbol>
+ <symbol id="i-chat" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 4h12a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H9l-4 3.5V14H3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/><path d="M19 9h2a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-1v3l-3.5-3H12"/></g></symbol>
+ <symbol id="i-tie" viewBox="0 0 24 24"><path d="M9 2h6l-1.6 3.5L16 17l-4 4.5L8 17l2.6-11.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+ <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3 6.5 9 7 9-7"/></g></symbol>
+ <symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5.5 5.5"/></g></symbol>
+ <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.5s-8.5-5.2-8.5-11.2A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.5 2.7c0 6-8.5 11.2-8.5 11.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+ <symbol id="i-shelf" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 2.5v19M20 2.5v19M4 9h16M4 15.5h16"/><rect x="6.5" y="4.5" width="4" height="4.5"/><rect x="12.5" y="11" width="5" height="4.5"/><rect x="7" y="17.5" width="4" height="4"/></g></symbol>
+ <symbol id="i-coin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M17.5 6.5a7 7 0 1 0 0 11"/><path d="M4.5 10.5h9M4.5 13.5h9"/></g></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="m3 7.5 9 4.5 9-4.5M12 12v9"/></g></symbol>
+ <symbol id="i-store" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 21V10l9-6 9 6v11z"/><path d="M8 21v-6h8v6M7 12h10"/></g></symbol>
+ <symbol id="i-snow" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v19M3.8 7.2l16.4 9.6M3.8 16.8l16.4-9.6M9.5 4l2.5 2 2.5-2M9.5 20l2.5-2 2.5 2"/></g></symbol>
+ <symbol id="i-build" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 21V5l8-2.5V21M12 9h8v12M2 21h20"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2" stroke-linecap="round"/></g></symbol>
+ <symbol id="i-scale" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M4 7h16"/><path d="m4 7-3 7a3 3 0 0 0 6 0zM20 7l-3 7a3 3 0 0 0 6 0z"/></g></symbol>
+ <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></g></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 3.5V20h16.5M8.5 16v-4M13 16V8M17.5 16v-6"/></g></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></g></symbol>
+ <symbol id="i-joker" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1.3-1.5 2.4M12 18v.3"/></g></symbol>
+</defs></svg>
+
+<style>
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px max(2vw,14px);background:#071d25;border-bottom:1px solid var(--line)}
+.brand{font-family:var(--F);font-size:20px;font-weight:600;display:flex;gap:10px;align-items:center}
+.brand svg{width:28px;height:28px;color:var(--acc)}
+.prof{margin-right:auto;color:var(--mute);font-weight:800;font-size:15px;padding-left:12px;border-left:1px solid var(--line)}
+.top button{min-height:40px;padding:6px 14px;font-size:15px;font-weight:700}
+.clock{font-family:var(--F);font-size:20px;font-variant-numeric:tabular-nums;padding:4px 12px;border-radius:10px;background:var(--bg2);cursor:pointer}
+</style>
+<header class="top">
+ <div class="brand"><svg><use href="#i-target"/></svg>Trivial Pro</div>
+ <span class="prof">LEGER Isabelle · Éco-Gestion</span>
+ <span class="clock" id="clock" title="Temps de jeu écoulé (cliquer pour remettre à zéro)">00:00</span>
+ <button id="bHome">Accueil</button>
+ <button id="bBank">Corrigé</button>
+ <button id="bPodium">Podium</button>
+ <button id="bSound">Son : oui</button>
+ <button id="bFull">Plein écran</button>
+</header>
+
+<style>
+.view{padding:clamp(14px,2.2vw,32px) max(2vw,14px)}
+.home{max-width:1240px;margin:0 auto;display:grid;gap:22px}
+.hero{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px}
+.hero h1{font-size:clamp(34px,4.4vw,54px)}
+.hero p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.sig{font-family:var(--F);font-size:20px;color:#fff;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:10px 16px}
+.sig small{display:block;font-family:Nunito,system-ui,sans-serif;font-size:13px;color:var(--mute);font-weight:800}
+.fils{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fil{display:grid;gap:10px;align-content:start;text-align:left;padding:18px;border-radius:20px;background:var(--bg2);border:3px solid var(--line)}
+.fil:hover{border-color:#a9c6c9}
+.fil[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 5px rgba(255,255,255,.15);background:#14495a}
+.fil b{font-family:var(--F);font-size:23px;font-weight:600;line-height:1.1}
+.fil small{color:var(--mute);font-weight:700;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips span{font-size:12.5px;font-weight:800;color:#0a2630;padding:2px 8px;border-radius:999px}
+.fil .ok{font-size:14px;font-weight:800;color:#7cf0ad}
+.warn{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:#4a2a12;border:1px solid var(--sel,#ff9f2e);border-radius:14px;padding:10px 14px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:20px}
+.card h2{font-size:24px;margin-bottom:12px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}
+.teams{display:grid;gap:10px}
+.trow{display:flex;gap:10px;align-items:center}
+.dot{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.trow input{flex:1;font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#0a2a34;color:var(--ink);min-height:44px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg button[aria-pressed=true]{background:#fff;color:#0a2630}
+.rules{padding-left:20px;margin:0;color:#dbe9e8}.rules li{margin-bottom:6px}
+.btn-acc{background:var(--acc);color:#fff;font-weight:800}
+.btn-ghost{background:transparent;border:1px solid var(--line)}
+.go{font-size:22px;padding:16px 30px;border-radius:999px;justify-self:start}
+@media(max-width:1000px){.fils{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){.fils,.grid2{grid-template-columns:1fr}}
+</style>
+<main id="vHome" class="view">
+ <div class="home">
+  <section class="hero">
+   <div><h1>Le Trivial de la voie pro</h1><p>Choisissez la filière, formez les équipes, lancez le dé. Chaque filière a ses 6 catégories et ses propres questions.</p></div>
+   <div class="sig"><small>Jeu préparé par</small>LEGER Isabelle</div>
+  </section>
+  <section><div class="fils" id="fils"></div><div id="filWarn"></div></section>
+  <button class="btn-acc go" id="goBoard">Lancer la partie ▶</button>
+  <section class="grid2">
+   <div class="card">
+    <h2>Équipes</h2>
+    <div class="row" style="margin-bottom:12px"><span>Nombre d'équipes</span><div class="row seg" id="nTeams"></div></div>
+    <div class="teams" id="teamEd"></div>
+    <div class="row" style="margin-top:16px"><span>Temps par question</span><div class="row seg" id="tSel"></div></div>
+    <div class="row" style="margin-top:16px"><button class="btn-ghost" id="bReset">Nouvelle partie (scores à zéro)</button></div>
+   </div>
+   <div class="card">
+    <h2>Règles</h2>
+    <ul class="rules">
+     <li>L'équipe lance le dé, avance son pion et répond à une question de la couleur de la case.</li>
+     <li>Bonne réponse : <b>+1 point</b>. Sur une case <b>Camembert</b> (grande case avec un rond blanc) : <b>+2 points et le camembert</b> de la catégorie.</li>
+     <li>Case <b>Joker</b> : l'équipe choisit la catégorie.</li>
+     <li><b>Rebond :</b> si l'équipe se trompe, vous pouvez donner +1 à une autre équipe qui avait la bonne réponse.</li>
+     <li>Les <b>6 camemberts</b> réunis rapportent un bonus de <b>+5 points</b>. À la fin, ouvrez le <b>Podium</b>.</li>
+     <li>Raccourcis : <b>Espace</b> = lancer le dé · <b>A B C D</b> = répondre · <b>Entrée</b> = équipe suivante.</li>
+    </ul>
+   </div>
+  </section>
+ </div>
+</main>
+
+<style>
+.boardv{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,330px);gap:20px;max-width:1500px;margin:0 auto;align-items:start}
+.board{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr));gap:6px;aspect-ratio:1;width:min(100%,calc(100vh - 110px));margin:0 auto;padding:8px;border-radius:24px;background:#071d25;box-shadow:0 20px 50px rgba(0,0,0,.4),inset 0 0 0 2px var(--line)}
+.sq{position:relative;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#0a2630;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18),inset 0 2px 0 rgba(255,255,255,.35)}
+.sq>svg{width:42%;height:42%}
+.sq.hq::after{content:"";position:absolute;width:26%;aspect-ratio:1;border-radius:50%;background:#fff;top:7%;right:7%;box-shadow:0 0 0 3px rgba(0,0,0,.18)}
+.sq.hq{outline:3px solid #fff;outline-offset:-3px}
+.sq.joker{background:conic-gradient(#3d8bff 0 60deg,#19b3a6 0 120deg,#ff5e57 0 180deg,#a46bff 0 240deg,#ff9f2e 0 300deg,#f5cf3a 0);color:#fff}
+.sq.joker svg{background:#0a2630;border-radius:50%;padding:4px}
+.sq .lbl{font-size:clamp(9px,.85vw,13px);font-weight:800;line-height:1}
+.pawns{position:absolute;inset:auto 4px 4px 4px;display:flex;flex-wrap:wrap;gap:3px;justify-content:center}
+.pawn{width:clamp(17px,2.1vw,30px);aspect-ratio:1;filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}.pawn svg{width:100%;height:100%;display:block}
+.pie .nw{transform-box:view-box;transform-origin:50% 50%;animation:pop .9s ease-out}
+@keyframes pop{0%{transform:scale(0)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+.pawn.cur{animation:bob 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.hub{grid-area:2/2/7/7;border-radius:18px;background:radial-gradient(circle at 50% 30%,#18596a,#0d3340);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.2vh,14px);padding:12px;text-align:center}
+.hub h2{font-size:clamp(22px,2.6vw,40px)}
+.hub .fn{color:var(--mute);font-weight:800;font-size:clamp(13px,1.1vw,16px)}
+.who{display:flex;align-items:center;gap:10px;font-size:clamp(17px,1.7vw,25px);font-family:var(--F);font-weight:600;padding:6px 18px;border-radius:999px;color:#0a2630}
+.die{width:clamp(70px,8.5vw,116px);aspect-ratio:1;border-radius:22%;background:#fff;color:#0a2630;font-family:var(--F);font-size:clamp(38px,4.8vw,66px);font-weight:700;display:grid;place-items:center;box-shadow:0 8px 0 #c9d6d6,0 14px 24px rgba(0,0,0,.4)}
+.die.roll{animation:shake .12s linear infinite}
+@keyframes shake{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.rollb{font-size:clamp(17px,1.6vw,22px);padding:12px 26px;border-radius:999px}
+.legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;font-size:13px}
+.legend span{display:flex;align-items:center;gap:5px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.25)}
+.legend i{width:11px;height:11px;border-radius:50%}
+.side{display:grid;gap:12px}
+.score{background:var(--bg2);border:2px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:8px}
+.score.cur{border-color:#fff;box-shadow:0 0 0 4px rgba(255,255,255,.15)}
+.score .nm{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px}
+.score .pts{margin-left:auto;font-family:var(--F);font-size:32px;font-variant-numeric:tabular-nums}
+.who .whp{width:clamp(30px,2.8vw,44px);flex:none}.who svg,.scp svg,.gain svg,.prp svg{width:100%;display:block}
+.score{grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:12px}
+.scp{width:clamp(58px,5vw,78px)}.scr{display:grid;gap:6px}
+.nb{font-size:13px;color:var(--mute);font-weight:800}
+.gain{float:right;width:clamp(96px,9vw,136px);margin:0 0 8px 16px}
+.prp{width:44px;flex:none}
+.adj{display:flex;gap:6px}.adj button{min-height:36px;padding:2px 12px;font-size:15px;background:#0a2a34}
+.hint{color:var(--mute);font-size:14px}
+@media(max-width:900px){.boardv{grid-template-columns:1fr}.board{width:100%}.sq .lbl{display:none}}
+</style>
+<main id="vBoard" class="view hide">
+ <div class="boardv">
+  <div class="board" id="board"></div>
+  <aside class="side">
+   <div id="scores" class="side"></div>
+   <p class="hint">Cliquez sur −1 / +1 pour corriger un score. Les 6 camemberts réunis rapportent +5 points.</p>
+   <button class="btn-acc" id="toPod">Fin de partie : podium</button>
+  </aside>
+ </div>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:rgba(3,16,21,.82);display:grid;place-items:center;padding:2vw}
+.qbox{width:min(1200px,100%);max-height:96vh;overflow:auto;background:var(--bg2);border-radius:26px;box-shadow:0 30px 80px rgba(0,0,0,.6);display:grid}
+.qhead{display:flex;align-items:center;gap:14px;padding:14px 24px;color:#0a2630;border-radius:26px 26px 0 0;flex-wrap:wrap}
+.qhead svg{width:40px;height:40px}
+.qhead h3{font-size:clamp(22px,2.2vw,32px);margin-right:auto}
+.qhead .chip{background:#0a2630;color:#fff;border-radius:999px;padding:4px 14px;font-weight:800;font-size:15px}
+.tbar{height:10px;background:#0a2a34}.tbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--ok),#f5cf3a,var(--ko));transition:width .25s linear}
+.qbody{padding:clamp(16px,2.4vw,34px);display:grid;gap:clamp(14px,2vh,24px)}
+.qtext{font-family:var(--F);font-weight:600;font-size:clamp(24px,2.8vw,42px);line-height:1.15;text-wrap:balance}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.an{display:flex;gap:14px;align-items:center;text-align:left;font-size:clamp(18px,1.7vw,26px);font-weight:700;padding:16px 18px;border-radius:18px;background:#0d2f3b;border:3px solid var(--line);min-height:84px}
+.an b{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-family:var(--F)}
+.an.ok{background:#155a3a;border-color:var(--ok)}.an.ok b{background:var(--ok);color:#06331c}
+.an.ko{background:#5a1a24;border-color:var(--ko)}.an.ko b{background:var(--ko)}
+.expl{background:#0a2a34;border-left:6px solid var(--ok);border-radius:12px;padding:14px 18px;font-size:clamp(17px,1.5vw,22px)}
+.expl.bad{border-color:var(--ko)}
+.verdict{font-family:var(--F);font-size:clamp(22px,2.2vw,32px);font-weight:600}
+.qfoot{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.qfoot .sp{margin-left:auto}
+.catpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.catpick button{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800;color:#0a2630;padding:18px;text-align:left}
+.catpick svg{width:30px;height:30px;flex:none}
+@media(max-width:700px){.ans,.catpick{grid-template-columns:1fr}}
+</style>
+<div id="ovQ" class="ov hide" role="dialog" aria-modal="true"><div class="qbox" id="qbox"></div></div>
+
+<style>
+.bankv{max-width:1100px;margin:0 auto;display:grid;gap:16px}
+.bankv h1{font-size:clamp(30px,3.4vw,44px)}
+.bq{background:var(--bg2);border-left:8px solid;border-radius:14px;padding:14px 18px;display:grid;gap:6px}
+.bq .meta{font-size:14px;color:var(--mute);font-weight:800}
+.bq .q{font-weight:800;font-size:18px}
+.bq .good{color:#7cf0ad;font-weight:800}
+.bq .wrong{color:var(--mute);font-size:15px}
+.src{font-size:15px;color:#dbe9e8}.src a{color:#7fe0d0}.src ul{margin:0;padding-left:20px}.src li{margin-bottom:6px}
+</style>
+<main id="vBank" class="view hide"><div class="bankv">
+ <h1>Corrigé enseignant</h1>
+ <p class="hint" style="font-size:16px">Relisez les questions avant la séance et adaptez-les à votre cours si une formulation diffère. Les noms d'entreprises et de personnes cités dans les questions sont fictifs.</p>
+ <div class="row seg" id="bankFil"></div>
+ <div class="row seg" id="bankF"></div>
+ <div id="bankL" style="display:grid;gap:10px"></div>
+ <div class="card src">
+  <h2>Sources des notions réglementaires et théoriques</h2>
+  <ul>
+   <li>Règle des 4×20 : Académie de Strasbourg, <a href="https://pedagogie.ac-strasbourg.fr/fileadmin/pedagogie/ecogestion/Formation_des_enseignants/Formations_SEGPA_VDM/Les_etapes_de_l_entretien_de_vente.pdf">« Les étapes de l'entretien de vente »</a>.</li>
+   <li>Distances de Hall : <a href="https://www.futura-sciences.com/sciences/actualites/recherche-proxemique-importance-espace-personnel-10042/">Futura Sciences</a> ; <a href="https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/8462671/proxemique">OQLF</a> (bornes variables selon les auteurs).</li>
+   <li>Règle 7-38-55 de Mehrabian et ses limites : <a href="https://en.wikipedia.org/wiki/Albert_Mehrabian">Wikipedia</a> ; <a href="https://open.lib.umn.edu/commpractice/chapter/h1-the-power-of-nonverbal-communication-good-and-bad/">University of Minnesota</a>.</li>
+   <li>Taux de TVA (20 %, 10 %, 5,5 %, 2,1 %) : <a href="https://www.economie.gouv.fr/particuliers/impots-et-fiscalite/gerer-mes-autres-impots-et-taxes/tva-quels-sont-les-taux-de-votre-quotidien">economie.gouv.fr</a>.</li>
+   <li>DLC / DDM : <a href="https://www.economie.gouv.fr/particuliers/date-limite-consommation-dlc-ddm">economie.gouv.fr (DGCCRF)</a> ; <a href="https://www.inc-conso.fr/content/etiquetage-duree-de-vie-des-denrees-alimentaires">INC</a>.</li>
+   <li>Températures de la chaîne du froid : <a href="https://www.sante.fr/la-chaine-du-froid-adoptez-les-bons-reflexes">sante.fr</a> ; <a href="https://bourgogne-franche-comte.dreets.gouv.fr/sites/bourgogne-franche-comte.dreets.gouv.fr/IMG/pdf/depliant-chaine-du-froid-juin2015.pdf">DREETS / DGCCRF</a>.</li>
+   <li>Délai de 3 jours pour la protestation au transporteur (art. L133-3 du Code de commerce) : <a href="https://www.juritravail.com/Lettre/lettre-de-reserve-livraison-de-marchandises-endommagees-ou-manquantes/12044">Juritravail</a> ; <a href="https://www.quechoisir.org/actualite-livraison-trois-jours-pour-reclamer-n10653/">UFC-Que Choisir</a>.</li>
+   <li>Catégories d'entreprises : INSEE, définitions <a href="https://www.insee.fr/fr/metadonnees/definition/c1079">microentreprise</a>, <a href="https://www.insee.fr/fr/metadonnees/definition/c1962">PME</a>, <a href="https://www.insee.fr/fr/statistiques/4277836">grande entreprise</a>.</li>
+   <li>SA, SARL, SAS : <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F37402">service-public (SA)</a> ; <a href="https://entreprendre.service-public.gouv.fr/vosdroits/F37366">service-public (SAS)</a> ; <a href="https://entreprises.cci-paris-idf.fr/web/reglementation/creation-entreprise/entreprendre-plusieurs-comparatif-principales-structures-juridiques">CCI Paris Île-de-France</a>.</li>
+   <li>Durée légale du travail : <a href="https://code.travail.gouv.fr/fiche-ministere-travail/la-duree-legale-du-travail">Code du travail numérique</a>. Congés payés : <a href="https://www.economie.gouv.fr/entreprises/conges-payes">economie.gouv.fr</a>. Période d'essai : <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F13892">service-public</a>.</li>
+   <li>Référentiels : <a href="https://www.francecompetences.fr/recherche/rncp/38399/">Bac pro MCV (France compétences)</a> ; <a href="https://www.francecompetences.fr/recherche/rncp/34947/">CAP EPC (France compétences)</a>.</li>
+  </ul>
+  <p class="hint">Les autres questions portent sur des bonnes pratiques professionnelles courantes (accueil, vente, merchandising) : ce sont des repères habituels, pas des règles officielles.</p>
+ </div>
+</div></main>
+
+<style>
+.podium{width:min(900px,100%);background:var(--bg2);border-radius:26px;padding:clamp(18px,3vw,40px);display:grid;gap:14px;text-align:center}
+.podium h2{font-size:clamp(30px,3.6vw,50px)}
+.pr{display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:16px;background:#0a2a34;font-size:clamp(18px,1.8vw,26px);font-weight:800;text-align:left}
+.pr .rk{font-family:var(--F);font-size:1.4em;width:46px}
+.pr .p{margin-left:auto;font-family:var(--F)}
+.pr.first{background:#f5cf3a;color:#0a2630}
+.conf{position:fixed;inset:0;pointer-events:none;z-index:99;overflow:hidden}
+.conf i{position:absolute;top:-24px;width:10px;height:16px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style>
+<div id="ovX" class="ov hide" role="dialog" aria-modal="true"></div>
+
+<script>
+{
+const CC=["#3d8bff","#19b3a6","#ff5e57","#a46bff","#ff9f2e","#f5cf3a"];
+// Chaque question : [n° de catégorie 0-5, question, bonne réponse, mauvaise 1, mauvaise 2, mauvaise 3, explication]
+const FIL={
+ acc:{n:"Bac Pro Métiers de l'accueil",s:"Métiers de l'accueil",cats:[["Téléphone","phone"],["Accueil physique","bell"],["Réclamations","alert"],["Communication","chat"],["Posture pro","tie"],["Multicanal & sécurité","mail"]],q:[
+[0,"Idéalement, un téléphone professionnel se décroche…","Avant la 3e sonnerie","Après la 6e sonnerie","Après la 10e sonnerie","Quand on a fini ce qu'on faisait","Décrocher vite (repère courant : avant la 3e sonnerie) montre que l'entreprise est disponible et organisée."],
+[0,"Quelle prise d'appel est la plus professionnelle ?","« Société Hexa, Inès à votre écoute, bonjour ! »","« Allô ? »","« Oui, c'est pour quoi ? »","« J'écoute… »","Une bonne formule d'accueil donne le nom de l'entreprise, son prénom et une salutation."],
+[0,"Pourquoi conseille-t-on de sourire au téléphone ?","Le sourire s'entend : la voix devient plus chaleureuse","Pour que la caméra le voie","Pour raccourcir l'appel","C'est obligatoire par la loi","Le sourire change le timbre de la voix : l'appelant le perçoit même sans vous voir."],
+[0,"Le numéro d'appel d'urgence européen, gratuit dans tous les pays de l'Union européenne, est le…","112","17","15","911","Le 112 fonctionne dans toute l'UE. En France : 15 = SAMU, 17 = police, 18 = pompiers. Le 911 est le numéro nord-américain."],
+[0,"Avant de mettre un appelant en attente, il faut…","Lui demander son accord et lui indiquer la durée","Appuyer sur « attente » sans rien dire","Lui demander de rappeler plus tard","Poser le combiné sur le bureau","On prévient, on demande l'accord, et on reprend l'appel régulièrement si l'attente dure."],
+[0,"Pour épeler « BERNARD » sans erreur au téléphone, on utilise…","Un alphabet d'épellation (Berthe, Eugène, Raoul…)","Des chiffres","Le code postal du client","Un SMS envoyé à l'appelant","L'alphabet d'épellation (français : Anatole, Berthe, Célestin… ou international : Alpha, Bravo, Charlie…) évite les confusions entre lettres qui se ressemblent."],
+[0,"La personne demandée est absente. Que doit contenir le message en priorité ?","Nom de l'appelant, coordonnées, objet, date et heure","Seulement le prénom de l'appelant","L'humeur de l'appelant","Rien : il rappellera","Un message complet permet au destinataire de rappeler sans perdre de temps."],
+[0,"Lors d'un transfert d'appel, la bonne pratique est de…","Présenter l'appelant et l'objet de l'appel au collègue avant de transférer","Transférer sans prévenir personne","Donner le numéro du collègue et raccrocher","Faire patienter l'appelant 10 minutes","Le collègue sait qui appelle et pourquoi : l'appelant n'a pas à tout répéter."],
+[0,"En fin d'appel, qui raccroche en premier ?","On laisse l'appelant raccrocher en premier","Toujours l'agent d'accueil","Celui qui a parlé le plus","Peu importe","Raccrocher après l'appelant évite de lui couper la parole s'il avait une dernière question."],
+[0,"L'appelant dicte son numéro très vite et vous n'avez pas tout noté. Vous…","Lui demandez de le répéter, puis le relisez chiffre par chiffre","Lui dites « Vous parlez trop vite ! »","Notez ce que vous avez et devinez le reste","Raccrochez et attendez qu'il rappelle","Relire les informations notées (nom, numéro) est une vérification indispensable."],
+[1,"Un visiteur arrive alors que vous êtes au téléphone. Vous…","Lui faites un signe de tête et un sourire pour montrer que vous l'avez vu","L'ignorez jusqu'à la fin de l'appel","Raccrochez au nez de l'appelant","Lui tournez le dos","Un signe discret rassure le visiteur : il sait qu'il sera pris en charge."],
+[1,"Dans la règle des 4×20, que représentent les « 20 premiers centimètres » ?","Le visage : le regard et le sourire","La distance minimale avec le client","La taille du badge","La hauteur du comptoir","4×20 = 20 premières secondes, 20 premiers gestes, 20 premiers mots, 20 premiers centimètres (le visage)."],
+[1,"Dans le « SBAM », que signifie le M ?","Merci","Madame","Message","Musique","SBAM = Sourire, Bonjour, Au revoir, Merci : les quatre gestes de base de l'accueil."],
+[1,"Un visiteur a rendez-vous avec M. Diallo. Votre première action :","Le saluer, lui demander son nom puis prévenir M. Diallo","L'envoyer chercher le bureau tout seul","Lui demander de revenir plus tard","Appeler la sécurité","On identifie le visiteur, on prévient la personne attendue, puis on l'oriente ou on le fait patienter."],
+[1,"Quels sont les 4 éléments de la règle des 4×20 ?","20 secondes, 20 gestes, 20 mots, 20 centimètres","20 minutes, 20 clients, 20 euros, 20 appels","20 sourires, 20 mercis, 20 bonjours, 20 au revoir","20 mètres, 20 pas, 20 portes, 20 badges","La première impression se joue très vite : temps, gestes, paroles et visage."],
+[1,"Selon Edward T. Hall, la distance « sociale », adaptée à un échange professionnel, va environ de…","1,20 m à 3,60 m","0 à 15 cm","15 à 45 cm","Plus de 10 m","Hall distingue les distances intime, personnelle, sociale et publique. La distance sociale correspond aux échanges professionnels."],
+[1,"Plusieurs personnes attendent à l'accueil. Comment faire ?","Respecter l'ordre d'arrivée et montrer aux suivants qu'on les a vus","Servir d'abord les gens qu'on connaît","Servir celui qui parle le plus fort","Fermer l'accueil","L'équité et un signe aux personnes qui attendent évitent les tensions."],
+[1,"Pourquoi faire signer un registre et remettre un badge aux visiteurs ?","Pour savoir qui est présent dans les locaux, pour la sécurité","Pour revendre leurs coordonnées","Pour décorer leur veste","Pour les empêcher de partir","En cas d'incident ou d'évacuation, on doit savoir qui se trouve dans le bâtiment."],
+[1,"Un visiteur ne parle pas français. Vous…","Parlez lentement, avec des mots simples, des gestes, un plan ou un outil de traduction","Parlez plus fort","L'ignorez","Lui demandez de revenir avec un interprète","On cherche tous les moyens de se faire comprendre, sans hausser le ton."],
+[1,"Un visiteur en fauteuil roulant arrive devant un comptoir trop haut. Bonne attitude :","Contourner le comptoir ou se mettre à sa hauteur pour échanger","Parler plus fort","S'adresser uniquement à son accompagnateur","Lui demander de patienter ailleurs","On s'adresse directement à la personne et on adapte la situation pour échanger à hauteur des yeux."],
+[2,"Face à un client mécontent, la première chose à faire est…","L'écouter sans l'interrompre","Lui couper la parole pour se justifier","Lui dire qu'il a tort","Partir chercher un collègue","Laisser le client s'exprimer fait souvent baisser la tension et permet de comprendre le problème."],
+[2,"Quelle phrase montre de l'empathie ?","« Je comprends que cette situation soit agaçante pour vous. »","« Ce n'est pas de ma faute. »","« Calmez-vous ! »","« Tout le monde a le même problème. »","L'empathie consiste à reconnaître le ressenti du client, sans forcément lui donner raison sur le fond."],
+[2,"Quelle attitude est À ÉVITER face à un client qui se plaint ?","Croiser les bras et soupirer","Hocher la tête","Le regarder","Prendre des notes","Bras croisés et soupirs montrent de la fermeture et de l'agacement : ils aggravent le conflit."],
+[2,"Quel est le bon ordre pour traiter une réclamation ?","Écouter → Reformuler → Proposer une solution → Vérifier la satisfaction","Proposer une solution → Écouter → Raccrocher → Reformuler","Se justifier → Écouter → Refuser → Conclure","Reformuler → Refuser → Écouter → Conclure","On comprend d'abord, on vérifie qu'on a bien compris, on agit, puis on s'assure que le client est satisfait."],
+[2,"Pourquoi reformuler la réclamation du client ?","Pour montrer qu'on a écouté et vérifier qu'on a bien compris","Pour gagner du temps","Pour le contredire","Pour l'obliger à répéter","La reformulation évite les malentendus et montre au client qu'il est pris au sérieux."],
+[2,"Vous ne pouvez pas régler le problème vous-même. Vous…","Expliquez qui va traiter la demande, dans quel délai, et assurez le suivi","Dites « Ce n'est pas mon service »","Promettez un remboursement que vous ne pouvez pas accorder","Laissez tomber","On ne promet que ce qu'on peut tenir, et on transmet la demande au bon interlocuteur."],
+[2,"Un client crie dans le hall devant d'autres visiteurs. Vous…","Gardez votre calme et l'invitez à poursuivre dans un endroit plus calme","Criez plus fort que lui","Riez","Quittez votre poste","S'isoler apaise souvent le client et protège les autres visiteurs."],
+[2,"Une réclamation bien traitée peut…","Renforcer la confiance et la fidélité du client","Toujours faire perdre de l'argent","N'avoir aucun intérêt","Devoir être cachée à la hiérarchie","Un client dont le problème est bien résolu peut devenir plus fidèle qu'avant."],
+[2,"Pourquoi enregistrer les réclamations dans un outil de suivi ?","Pour assurer le suivi et repérer les problèmes qui reviennent","Pour punir les clients","Ça ne sert à rien","Pour pouvoir les supprimer","Le suivi permet de ne rien oublier et d'améliorer le service."],
+[2,"Un client exige une compensation que le règlement n'autorise pas. Vous…","Restez poli, expliquez la règle et proposez ce qui est possible","Acceptez pour avoir la paix","Refusez sans explication","Lui raccrochez au nez","On reste ferme sur la règle mais on cherche une alternative, avec courtoisie."],
+[3,"Lequel est un élément de communication NON verbale ?","Le regard","Le vocabulaire","La grammaire","Le sens des mots","Le non-verbal passe par le corps : regard, gestes, posture, expressions du visage, tenue."],
+[3,"Des bras croisés pendant un échange peuvent être perçus comme…","Une fermeture ou une distance","Un signe d'écoute","Un compliment","Un geste de bienvenue","Les gestes ouverts (mains visibles, bras décroisés) sont préférés à l'accueil."],
+[3,"Quelle réponse est la plus positive et professionnelle ?","« Avec plaisir ! »","« Ouais »","« Bof, si vous voulez »","« Pas de souci, je crois »","Un vocabulaire positif et sûr donne une image accueillante et compétente."],
+[3,"Le ton, le débit et le volume de la voix relèvent de la communication…","Paraverbale","Écrite","Numérique","Juridique","Paraverbal = la façon de dire (voix). Verbal = les mots. Non verbal = le corps."],
+[3,"Une « question ouverte », c'est…","Une question à laquelle on ne peut pas répondre par oui ou par non","Une question posée la porte ouverte","Une question à choix multiples","Une question sans réponse","Exemple : « Que puis-je faire pour vous ? » Elle fait parler le visiteur."],
+[3,"Laquelle est une question fermée ?","« Avez-vous rendez-vous ? »","« Quel est l'objet de votre visite ? »","« Comment puis-je vous aider ? »","« Que s'est-il passé ? »","Une question fermée appelle une réponse courte (oui/non) : utile pour vérifier une information."],
+[3,"Quel registre de langue utiliser à l'accueil ?","Courant ou soutenu, avec le vouvoiement","Familier","Argot","Langage SMS","Le vouvoiement et un langage correct marquent le respect du visiteur."],
+[3,"Laquelle de ces attitudes N'EST PAS de l'écoute active ?","Regarder son téléphone pendant que le client parle","Hocher la tête","Reformuler","Poser des questions","L'écoute active, c'est montrer son attention : regard, signes d'approbation, questions, reformulation."],
+[3,"On entend souvent : « 93 % de la communication est non verbale » (règle 7-38-55 de Mehrabian). Qu'en est-il ?","Ces chiffres viennent d'expériences sur l'expression des sentiments : ils ne valent pas pour toute communication","C'est une loi valable pour toutes les conversations","Mehrabian n'a jamais étudié la communication","En réalité, les mots comptent pour 93 %","Mehrabian a étudié des messages sur les sentiments, surtout quand mots et ton se contredisent. Le non-verbal reste très important, mais le chiffre est souvent mal utilisé."],
+[3,"Le verbal et le non-verbal sont « cohérents » quand…","Les gestes et le ton confirment les mots","On parle très vite","On ne regarde pas le client","On dit « Bienvenue » en soupirant","Si les mots disent une chose et le corps une autre, le client croit souvent le corps."],
+[4,"Une tenue professionnelle à l'accueil doit être…","Propre, soignée et adaptée à l'entreprise","La plus originale possible","Celle du week-end","Sans importance","L'agent d'accueil est la vitrine de l'entreprise : sa tenue fait partie de la première impression."],
+[4,"Vous recevez un SMS personnel pendant qu'un client vous parle. Vous…","Le lirez plus tard : le client passe avant","Le lisez tout de suite","Répondez en continuant à écouter","Montrez le message au client","Le téléphone personnel reste rangé pendant l'accueil."],
+[4,"Mâcher un chewing-gum à l'accueil, c'est…","À éviter : ça donne une image peu professionnelle","Recommandé pour l'haleine","Obligatoire","Sans aucun effet","Le chewing-gum gêne l'élocution et renvoie une image négligée."],
+[4,"Quelqu'un vous demande l'adresse personnelle d'un collègue. Vous…","Refusez poliment : c'est une information confidentielle","La donnez si la personne est gentille","La cherchez sur Internet","L'écrivez sur un post-it","Les informations personnelles des salariés ne se communiquent pas. On peut proposer de transmettre un message."],
+[4,"Vous ne connaissez pas la réponse à une question. Vous dites :","« Je me renseigne et je reviens vers vous. »","« Je ne sais pas, ce n'est pas mon problème. »","Une réponse inventée","Rien du tout","On n'invente jamais : on cherche l'information ou on oriente vers la bonne personne."],
+[4,"Pourquoi arriver un peu en avance à son poste d'accueil ?","Pour que le poste soit prêt (planning, matériel) avant les premiers visiteurs","Pour partir plus tôt","Pour discuter avec les collègues","Ça ne sert à rien","Ponctualité et préparation du poste font partie de la posture professionnelle."],
+[4,"Un ami passe vous voir pendant vos heures de travail. Vous…","Restez bref et poli : les visiteurs restent prioritaires","Discutez une demi-heure au comptoir","L'invitez derrière le comptoir","Fermez l'accueil pour lui","Le poste d'accueil n'est pas un lieu de discussion personnelle."],
+[4,"Un visiteur est désagréable mais pas menaçant. La posture professionnelle, c'est…","Rester courtois, calme et neutre","Lui répondre sur le même ton","Refuser de le servir","Se moquer de lui avec un collègue","On ne prend pas les remarques personnellement et on garde une attitude professionnelle."],
+[4,"La discrétion professionnelle à l'accueil signifie…","Ne pas divulguer d'informations sur l'entreprise, les collègues ou les visiteurs","Parler doucement","Ne jamais sourire","Ne pas porter de badge","L'agent d'accueil entend beaucoup de choses : il ne les répète pas."],
+[4,"Vous avez orienté un visiteur vers le mauvais bureau. Vous…","Reconnaissez l'erreur, vous excusez et la corrigez rapidement","Faites comme si de rien n'était","Accusez un collègue","Attendez qu'il revienne se plaindre","Reconnaître et réparer une erreur renforce la confiance."],
+[5,"Qu'est-ce que l'accueil « multicanal » ?","Accueillir par plusieurs canaux : physique, téléphone, mail, chat, réseaux sociaux","Accueillir sur plusieurs chaînes de télévision","Accueillir plusieurs clients en même temps","Accueillir uniquement par courrier","Le client choisit son canal : l'entreprise doit offrir la même qualité d'accueil sur chacun."],
+[5,"Quelle formule finale convient dans un mail professionnel ?","« Cordialement, »","« Bisous »","« A+ »","« Bye »","« Cordialement » ou « Bien cordialement » sont les formules les plus courantes."],
+[5,"En cas d'alarme incendie, l'agent d'accueil peut avoir pour mission de…","Aider à évacuer les visiteurs selon les consignes, vers le point de rassemblement","Rester à son poste quoi qu'il arrive","Prendre l'ascenseur","Finir ses appels d'abord","On suit les consignes de sécurité de l'entreprise. Le registre des visiteurs aide à vérifier que tout le monde est sorti."],
+[5,"Un bon objet de mail est…","Court et précis, par exemple « Demande de rendez-vous – 12 décembre »","Vide","Écrit tout en majuscules","Un long paragraphe","L'objet permet au destinataire de comprendre le sujet avant d'ouvrir le mail."],
+[5,"Que signifie RGPD ?","Règlement général sur la protection des données","Registre général des personnes de la direction","Règle générale de politesse et de discrétion","Réseau général de prise de décision","Le RGPD est le règlement européen qui encadre l'utilisation des données personnelles."],
+[5,"Avec le RGPD, que faut-il éviter dans le registre des visiteurs ?","Collecter des informations inutiles (par exemple la situation familiale)","Noter l'heure d'arrivée","Noter le nom de la personne visitée","Noter le nom du visiteur","Principe de minimisation : on ne collecte que les données nécessaires à l'objectif."],
+[5,"Un client laisse un avis négatif sur les réseaux sociaux. Bonne réaction :","Répondre poliment et proposer de régler le problème en message privé","Supprimer l'avis et bloquer le client","Lui répondre sur un ton agressif","Ne jamais rien répondre","Une réponse publique courtoise montre aux autres internautes que l'entreprise prend soin de ses clients."],
+[5,"Que signifie « FAQ » sur un site web ?","Foire aux questions (questions fréquentes)","Fichier d'accueil quotidien","Formulaire d'accès qualité","Fin automatique de la question","La FAQ répond aux questions les plus fréquentes et allège l'accueil téléphonique."],
+[5,"Dans un mail, que signifie « Cci » ?","Copie carbone invisible : les autres destinataires ne voient pas cette adresse","Copie conforme importante","Courrier confidentiel interne","Copie client individuelle","Utile pour écrire à plusieurs clients sans dévoiler leurs adresses mail entre eux."],
+[5,"À quoi sert un chatbot sur le site d'une entreprise ?","Répondre automatiquement aux questions fréquentes et passer la main à un humain si besoin","Remplacer totalement l'accueil physique","Vendre les données des clients","Envoyer des publicités par SMS","C'est un canal d'accueil de plus : il complète l'humain, il ne le remplace pas."]
+ ]},
+ mcv:{n:"Bac Pro Vente / Commerce (MCV)",s:"Vente / Commerce",cats:[["Accueil & découverte","search"],["Argumentation","chat"],["Objections & conclusion","alert"],["Fidélisation","heart"],["Merchandising","shelf"],["Calculs commerciaux","coin"]],q:[
+[0,"Dans le « SBAM », que signifie le B ?","Bonjour","Bienvenue","Boutique","Badge","SBAM = Sourire, Bonjour, Au revoir, Merci : les quatre gestes de base de l'accueil du client."],
+[0,"À quoi sert la phase de découverte du client ?","Identifier ses besoins, ses motivations et ses freins","Lui présenter tout le catalogue","L'encaisser plus vite","Ranger le rayon pendant qu'il parle","Sans découverte, impossible de choisir le bon produit et les bons arguments."],
+[0,"Laquelle est une question ouverte ?","« Pour quelle utilisation recherchez-vous ce produit ? »","« Vous cherchez un téléphone ? »","« C'est pour offrir ? »","« Vous avez un budget ? »","Une question ouverte ne se répond pas par oui ou non : elle fait parler le client."],
+[0,"Que signifie SONCAS ?","Sécurité, Orgueil, Nouveauté, Confort, Argent, Sympathie","Service, Offre, Nouveauté, Client, Achat, Sourire","Satisfaction, Organisation, Nombre, Choix, Avis, Style","Sécurité, Originalité, Nouveauté, Coût, Achat, Service","Les 6 mobiles d'achat du client. On ajoute parfois un E pour Environnement (SONCASE)."],
+[0,"« Je veux un produit qui ne tombe jamais en panne. » Quel mobile SONCAS ?","Sécurité","Orgueil","Nouveauté","Sympathie","Le client cherche à être rassuré : fiabilité, garantie, solidité."],
+[0,"« Je veux le tout dernier modèle sorti ! » Quel mobile SONCAS ?","Nouveauté","Argent","Sécurité","Confort","Le client est attiré par l'innovation et ce qui vient de sortir."],
+[0,"Que fait-on à la fin de la découverte ?","On reformule les besoins du client pour vérifier qu'on a bien compris","On annonce directement le prix","On passe en caisse","On change de client","La reformulation montre l'écoute et évite de proposer un produit inadapté."],
+[0,"Un client entre dans le magasin. Le bon moment pour l'aborder :","Quand il montre un signe (il cherche du regard, prend un produit), en restant disponible","Dès la porte, en lui barrant le passage","Jamais, il viendra s'il a besoin","Quand il s'apprête à sortir","On laisse le client entrer dans le magasin, puis on va vers lui au bon moment, sans le presser."],
+[1,"Que signifie la méthode CAP ?","Caractéristique, Avantage, Preuve","Client, Achat, Prix","Conseil, Accueil, Paiement","Choix, Argument, Promotion","On part d'une caractéristique du produit, on la traduit en avantage pour le client, puis on prouve."],
+[1,"« Cet aspirateur pèse 2 kg. » C'est…","Une caractéristique","Un avantage","Une preuve","Une objection","Une caractéristique est une donnée objective sur le produit (poids, taille, matière…)."],
+[1,"« … donc vous pourrez le porter facilement à l'étage. » C'est…","Un avantage pour le client","Une caractéristique","Une objection","Une prise de congé","L'avantage, c'est ce que la caractéristique apporte concrètement au client."],
+[1,"Laquelle est une preuve ?","Une démonstration ou un essai du produit devant le client","« Faites-moi confiance »","Le prix barré","Le sourire du vendeur","Démonstration, essai, label, garantie ou avis clients rendent l'argument crédible."],
+[1,"Un bon argument est…","Adapté aux besoins et aux mobiles exprimés par ce client","Le même pour tous les clients","Le plus technique possible","Le plus long possible","On choisit les arguments selon ce que le client a dit pendant la découverte."],
+[1,"Pourquoi faire manipuler le produit au client ?","Il s'imagine déjà l'utiliser : ça le rassure et ça prouve","Pour qu'il l'abîme","Pour gagner du temps","Pour éviter de parler","La manipulation implique le client et sert de preuve."],
+[1,"La vente complémentaire (additionnelle), c'est…","Proposer un produit qui complète l'achat (ex. une coque avec un téléphone)","Vendre deux fois le même produit","Augmenter le prix en caisse","Refuser une remise","Elle rend service au client et augmente le panier moyen."],
+[1,"Pour annoncer le prix, quelle technique est conseillée ?","Le sandwich : un avantage, le prix, puis un autre avantage","Annoncer le prix d'abord et se taire","Ne jamais annoncer le prix","Dire « c'est cher, mais… »","Le prix est « entouré » d'avantages pour qu'il paraisse justifié."],
+[2,"Qu'est-ce qu'une objection ?","Un frein ou une réserve exprimé par le client","Un remerciement","Une réclamation après l'achat","Un produit défectueux","L'objection montre souvent que le client s'intéresse au produit mais a encore un doute."],
+[2,"Face à une objection, la première attitude est…","Écouter calmement et reformuler","Contredire immédiatement","Faire comme si on n'avait rien entendu","S'énerver","On comprend d'abord l'objection avant d'y répondre."],
+[2,"« C'est trop cher ! » Quelle réponse est la plus adaptée ?","« Cher par rapport à quoi ? », puis rappeler les avantages qui justifient le prix","« Allez ailleurs alors. »","« Ce n'est pas moi qui fixe les prix. »","Baisser tout de suite le prix de 30 %","On cherche à comprendre la comparaison du client, puis on valorise le produit."],
+[2,"La méthode « Oui, mais… » consiste à…","Reconnaître en partie l'objection, puis apporter un argument","Toujours dire oui au client","Refuser l'objection","Proposer une remise","Le client se sent écouté, puis on rééquilibre avec un avantage."],
+[2,"Quel signe montre que le client est prêt à acheter ?","Il pose des questions sur la livraison, le paiement ou la garantie","Il regarde sa montre et recule","Il dit qu'il va réfléchir","Il range le produit","Ce sont des « signaux d'achat » : c'est le moment de conclure."],
+[2,"« Vous préférez être livré samedi ou lundi ? » C'est la technique…","De l'alternative","De la question ouverte","De l'objection","De la reformulation","On propose deux choix qui supposent tous les deux l'achat."],
+[2,"Conclure la vente, c'est…","Amener le client à prendre sa décision d'achat","Terminer la conversation au plus vite","Raccompagner le client sans rien vendre","Ranger le produit","La conclusion vient quand les objections sont levées et que les signaux d'achat apparaissent."],
+[2,"La prise de congé sert à…","Rassurer le client sur son choix et laisser une bonne dernière impression","Lui vendre un deuxième produit de force","Rien du tout","Le faire sortir rapidement","Un client rassuré et bien raccompagné a plus envie de revenir."],
+[3,"Fidéliser un client, c'est…","Faire en sorte qu'il revienne acheter régulièrement","Lui vendre un seul produit très cher","L'empêcher d'aller ailleurs par contrat","Lui envoyer des publicités chaque jour","La fidélisation construit une relation durable avec le client."],
+[3,"Lequel est un outil de fidélisation ?","La carte de fidélité","Le bon de livraison","Le planning du personnel","La facture du fournisseur","Carte, programme de points, offres personnalisées, SAV de qualité…"],
+[3,"Que signifie GRC (ou CRM en anglais) ?","Gestion de la relation client","Groupe de responsables commerciaux","Gestion des rayons et des caisses","Garantie de remboursement client","C'est l'ensemble des outils qui permettent de connaître et suivre chaque client."],
+[3,"Le service après-vente participe à la fidélisation car…","Un problème bien réglé après l'achat redonne confiance au client","Il fait payer les réparations plus cher","Il évite de parler aux clients","Il n'a aucun lien avec la fidélité","La relation continue après le passage en caisse."],
+[3,"Avant d'enregistrer les coordonnées d'un client dans le fichier, il faut…","L'informer de l'utilisation de ses données (RGPD)","Rien, c'est automatique","Les publier sur les réseaux","Les revendre à d'autres magasins","Le RGPD impose d'informer la personne et de ne collecter que les données utiles."],
+[3,"Un « client ambassadeur », c'est…","Un client satisfait qui recommande l'enseigne à son entourage","Un client qui travaille dans le magasin","Un client étranger","Un client qui se plaint souvent","Le bouche-à-oreille positif attire de nouveaux clients."],
+[3,"Quel outil mesure la satisfaction des clients ?","Une enquête ou un questionnaire de satisfaction","L'inventaire","Le planning","Le bon de commande","On interroge les clients pour savoir ce qu'il faut améliorer."],
+[3,"Un parcours client « omnicanal », c'est…","Un client qui passe d'un canal à l'autre (site, appli, magasin) pour un même achat","Un client qui achète uniquement en magasin","Un client qui n'achète rien","Un client qui paie en plusieurs fois","Exemple : le click & collect (commande en ligne, retrait en magasin)."],
+[4,"Qu'est-ce que le « facing » ?","Le nombre de produits identiques visibles de face au premier rang","La façade du magasin","Le visage du vendeur","Le prix affiché","Plus un produit a de facings, plus il est visible."],
+[4,"Une « tête de gondole », c'est…","L'extrémité d'un rayon, très visible, souvent pour les promotions","Le haut de l'étagère","Le responsable du rayon","La caisse principale","C'est un emplacement très vu par les clients qui circulent dans les allées."],
+[4,"Quel niveau d'étagère est généralement le plus vendeur ?","Le niveau des yeux","Le niveau du sol","Tout en haut","Il n'y a aucune différence","Le client voit et attrape plus facilement ce qui est à hauteur des yeux et des mains."],
+[4,"Une « zone froide » du magasin, c'est…","Une zone peu fréquentée par les clients","Le rayon surgelés","La réserve","La chambre froide","Les zones froides sont peu visitées ; on cherche à les « réchauffer » (produits d'appel, animations)."],
+[4,"Pourquoi place-t-on souvent les produits de première nécessité au fond du magasin ?","Pour faire traverser le magasin aux clients","Parce qu'ils sont moins chers","Pour cacher ces produits","Par hasard","En traversant le magasin, le client voit d'autres produits et peut faire des achats d'impulsion."],
+[4,"Une implantation verticale consiste à…","Présenter une même famille de produits sur tous les niveaux, de haut en bas","Ranger les produits par ordre alphabétique","Poser les produits au sol","Présenter une famille sur un seul niveau, sur toute la longueur","En vertical, le client voit toute la famille d'un coup d'œil ; en horizontal, il doit longer le rayon."],
+[4,"L'affichage du prix des produits en magasin est…","Obligatoire","Facultatif","Réservé aux promotions","Interdit en grande surface","Le client doit connaître le prix avant d'acheter : l'information sur les prix est une obligation du commerçant."],
+[4,"Règle des « 5 B » du merchandising : laquelle N'en fait PAS partie ?","Le bon vendeur","Le bon produit","Le bon endroit","Le bon prix","Les 5 B : bon produit, bon endroit, bon moment, bon prix, bonne quantité."],
+[5,"Prix HT 50 €, TVA 20 %. Quel est le prix TTC ?","60 €","70 €","52 €","40 €","Prix TTC = Prix HT × 1,20 = 50 × 1,20 = 60 €."],
+[5,"Prix TTC 120 €, TVA 20 %. Quel est le prix HT ?","100 €","96 €","144 €","110 €","Prix HT = Prix TTC ÷ 1,20 = 120 ÷ 1,20 = 100 €. Attention : retirer 20 % de 120 donne 96 €, ce qui est faux."],
+[5,"La marge unitaire se calcule ainsi :","Prix de vente HT − Prix d'achat HT","Prix TTC − Prix HT","Prix d'achat − TVA","Prix de vente TTC + TVA","La marge se calcule toujours hors taxes : la TVA n'appartient pas à l'entreprise."],
+[5,"Achat HT 30 €, vente HT 45 €. Quelle est la marge unitaire ?","15 €","75 €","1,50 €","45 €","Marge = 45 − 30 = 15 €."],
+[5,"Le taux normal de TVA en France métropolitaine est de…","20 %","5,5 %","10 %","19,6 %","Taux normal 20 % ; taux réduits 10 % et 5,5 % ; taux particulier 2,1 %. Le 19,6 % est un ancien taux."],
+[5,"Le coefficient multiplicateur se calcule ainsi :","Prix de vente TTC ÷ Prix d'achat HT","Prix d'achat HT ÷ Prix de vente TTC","Marge ÷ Prix de vente","Prix HT × TVA","Il permet de passer directement du prix d'achat HT au prix de vente TTC."],
+[5,"Un article à 80 € est soldé à −25 %. Quel est son nouveau prix ?","60 €","55 €","20 €","75 €","Remise = 80 × 25 % = 20 € ; nouveau prix = 80 − 20 = 60 €."],
+[5,"Le taux de marque se calcule ainsi :","Marge ÷ Prix de vente HT × 100","Marge ÷ Prix d'achat HT × 100","Prix TTC ÷ Prix HT × 100","Marge × TVA","À ne pas confondre : le taux de MARGE se calcule sur le prix d'ACHAT HT."]
+ ]},
+ epc:{n:"CAP Équipier polyvalent du commerce (EPC)",s:"CAP EPC",cats:[["Réception","box"],["Stocks & réserve","store"],["Mise en rayon","shelf"],["Hygiène & sécurité","snow"],["Accueil & conseil","bell"],["Encaissement","coin"]],q:[
+[0,"À la livraison, à quoi compare-t-on la marchandise reçue ?","Au bon de livraison (et au bon de commande)","Au ticket de caisse","Au planning","À la carte de fidélité","On vérifie que ce qui arrive correspond à ce qui a été commandé et à ce qui est noté sur le bon."],
+[0,"Un carton arrive abîmé. Que faire ?","Noter des réserves précises sur le document du transporteur avant de signer","Signer sans rien dire","Jeter le carton","Le mettre en rayon quand même","Les réserves écrites prouvent que le dommage existait à la livraison."],
+[0,"Le « contrôle quantitatif » consiste à…","Vérifier le nombre de colis et d'articles reçus","Goûter les produits","Vérifier le prix de vente","Compter les clients","On compte : nombre de colis, puis nombre d'articles."],
+[0,"Le « contrôle qualitatif » consiste à…","Vérifier l'état des produits (casse, dates, températures)","Compter les colis","Calculer la marge","Vérifier le planning","On regarde si les produits sont en bon état et conformes."],
+[0,"Après une livraison avec des dégâts, dans quel délai faut-il confirmer sa protestation au transporteur par lettre recommandée ?","3 jours (hors jours fériés)","1 mois","1 an","24 heures","C'est le délai prévu par l'article L133-3 du Code de commerce."],
+[0,"Pour des produits surgelés livrés, on vérifie en priorité…","La température (−18 °C)","La couleur du carton","Le nom du chauffeur","Le prix de vente","Un surgelé doit rester à −18 °C : sinon, la chaîne du froid est rompue."],
+[0,"Un produit livré ne correspond pas à la commande. Vous…","Le signalez sur le bon et prévenez votre responsable","Le mettez en rayon quand même","Le gardez pour vous","Le jetez","Toute anomalie est notée et transmise : c'est la procédure de réception."],
+[0,"Pourquoi ranger en premier les produits frais et surgelés livrés ?","Pour ne pas rompre la chaîne du froid","Parce qu'ils sont plus légers","Parce qu'ils coûtent moins cher","Pour finir plus tôt","Les produits froids ne doivent pas attendre à température ambiante."],
+[1,"Que signifie la règle « PEPS » (ou FIFO) ?","Premier entré, premier sorti","Premier emballé, premier soldé","Prix élevé, produit sûr","Plus en promotion, plus servi","Les produits arrivés en premier sortent en premier : on évite qu'ils se périment."],
+[1,"Une rupture de stock, c'est…","Le produit n'est plus disponible à la vente","Un rayon cassé","Un vol en magasin","Un produit en promotion","La rupture fait perdre des ventes et mécontente les clients."],
+[1,"L'inventaire consiste à…","Compter les produits réellement présents pour les comparer au stock théorique","Commander de nouveaux produits","Nettoyer la réserve","Changer les prix","L'écart entre stock réel et stock théorique révèle des pertes ou des erreurs."],
+[1,"Dans la réserve, où ranger les produits lourds ?","En bas, pour limiter les risques","Tout en haut","Au milieu de l'allée","Devant la sortie de secours","Les charges lourdes en hauteur peuvent tomber et blesser."],
+[1,"Le stock de sécurité sert à…","Éviter la rupture en cas de retard de livraison ou de forte vente","Stocker les produits abîmés","Ranger les affaires du personnel","Rien, il est inutile","C'est une quantité minimum gardée en réserve « au cas où »."],
+[1,"La « démarque inconnue », c'est…","Les pertes dont on ne connaît pas la cause exacte (vol, erreur, casse non signalée)","Une remise accordée au client","Un produit sans étiquette","Une marque de distributeur","Elle apparaît quand le stock réel est inférieur au stock théorique."],
+[1,"Pourquoi ne jamais encombrer les allées de la réserve et les issues de secours ?","Pour la sécurité : circulation et évacuation","Pour que ce soit joli","Pour cacher des produits","Ce n'est pas important","En cas d'incendie, chaque seconde compte."],
+[1,"Le « réassort », c'est…","Remettre en rayon les produits vendus, à partir de la réserve","Retourner un produit au fournisseur","Faire l'inventaire","Changer de magasin","Un rayon réassorti évite les trous et les ventes perdues."],
+[2,"Lors de la mise en rayon, où place-t-on les produits à la date la plus courte ?","Devant, pour qu'ils soient vendus en premier","Derrière","En réserve","Peu importe","C'est la rotation des produits (règle PEPS) appliquée au rayon."],
+[2,"« À consommer jusqu'au… » indique…","Une DLC : date impérative, le produit ne doit plus être vendu après","Une DDM, simple indication","La date de fabrication","La date de livraison","Au-delà de la DLC, le produit ne peut plus être vendu ni consommé."],
+[2,"« À consommer de préférence avant… » indique…","Une DDM : le produit reste consommable après, mais peut perdre en qualité","Une DLC impérative","Un produit dangereux","Une date de livraison","La DDM concerne par exemple les pâtes, les biscuits, les conserves."],
+[2,"L'étiquette prix en rayon doit être…","Visible, lisible et correspondre au produit","Cachée derrière le produit","Écrite à la main au hasard","Seulement en caisse","Le client doit connaître le prix avant d'acheter."],
+[2,"Que signifie PLV ?","Publicité sur le lieu de vente","Prix le plus vendu","Produit livré vendu","Plan de livraison","Affiches, stop-rayons, présentoirs : la PLV attire l'attention sur un produit."],
+[2,"Le « facing » consiste à…","Aligner les produits face au client, au bord de l'étagère","Nettoyer le sol","Compter les clients","Changer les prix","Un rayon « facé » paraît plein et donne envie d'acheter."],
+[2,"Une tête de gondole est…","L'extrémité d'un rayon, très visible","Le haut d'une étagère","Le chef de rayon","La porte de la réserve","On y met souvent les promotions et les nouveautés."],
+[2,"Avant l'ouverture du magasin, le rayon doit être…","Rempli, propre et rangé","Vide","Encombré de cartons","Fermé par une bâche","Le client doit trouver un rayon prêt dès son arrivée."],
+[3,"À quelle température conserve-t-on les surgelés ?","−18 °C","0 °C","+4 °C","−5 °C","Surgelés, glaces et crèmes glacées : −18 °C."],
+[3,"Viandes crues, charcuteries, pâtisseries à la crème se conservent à…","+4 °C maximum","+10 °C","+15 °C","−18 °C","C'est la température indiquée par la DGCCRF pour ces produits frais."],
+[3,"Pour soulever un carton lourd, il faut…","Plier les jambes, garder le dos droit et le carton près du corps","Se pencher en avant, jambes tendues","Tourner le dos en soulevant","Le soulever d'un seul bras","Ce sont les gestes et postures qui protègent le dos."],
+[3,"Utiliser un cutter en sécurité, c'est…","Couper vers l'extérieur, loin du corps, et rentrer la lame après usage","Couper vers soi","Laisser la lame sortie dans sa poche","Le prêter à un client","Le cutter est une cause fréquente de coupures en magasin."],
+[3,"Pourquoi se laver les mains entre deux manipulations d'aliments ?","Pour éviter de contaminer les produits","Pour aller plus vite","Ce n'est pas nécessaire","Pour mouiller les étiquettes","L'hygiène des mains limite la transmission de microbes."],
+[3,"La « chaîne du froid », c'est…","Maintenir les produits froids sans interruption, du producteur au consommateur","Une chaîne de magasins de surgelés","Un collier offert aux clients","Le rayon des glaces","Une seule rupture peut rendre un produit dangereux."],
+[3,"Un produit dont la DLC est dépassée…","Est retiré de la vente","Est soldé à −50 %","Reste en rayon","Est remis en réserve pour plus tard","Après la DLC, le produit ne peut plus être vendu."],
+[3,"Une issue de secours doit être…","Toujours dégagée et accessible","Fermée à clé pendant les heures d'ouverture","Utilisée comme réserve","Cachée par la PLV","Elle sert à évacuer rapidement en cas de danger."],
+[4,"Dans le « SBAM », que signifie le S ?","Sourire","Silence","Service","Stock","SBAM = Sourire, Bonjour, Au revoir, Merci."],
+[4,"Un client cherche un produit. Vous…","L'accompagnez jusqu'au produit plutôt que de pointer du doigt","Lui dites « C'est quelque part par là »","L'ignorez, vous êtes occupé","Lui demandez de chercher seul","Accompagner le client montre qu'on le prend en charge."],
+[4,"Un client demande un produit en rupture. Vous…","Proposez un produit de remplacement ou une date de retour","Dites « Y en a plus » et partez","Lui conseillez un concurrent","Ne répondez pas","On cherche toujours une solution pour ne pas perdre la vente."],
+[4,"Le « click & collect », c'est…","Commander en ligne puis retirer en magasin","Payer en cliquant sur le terminal","Collectionner des points fidélité","Livrer à domicile","C'est un exemple de commerce omnicanal."],
+[4,"Pour connaître le besoin du client, on pose…","Des questions ouvertes (« Pour quelle utilisation ? »)","Uniquement des questions fermées","Aucune question","Des questions sur sa vie privée","Les questions ouvertes font parler le client."],
+[4,"Vous faites la mise en rayon et un client vous sollicite. Vous…","Vous arrêtez et vous occupez du client : il est prioritaire","Finissez le carton d'abord","Faites semblant de ne pas l'entendre","L'envoyez à l'accueil sans l'écouter","Le client passe avant les tâches de rangement."],
+[4,"Face à un client mécontent, la première attitude est…","L'écouter sans l'interrompre","Lui dire qu'il a tort","Partir","Hausser le ton","Laisser le client s'exprimer fait souvent baisser la tension."],
+[4,"Une tenue de travail adaptée en magasin, c'est…","Propre et conforme aux règles de l'enseigne (badge, chaussures adaptées)","N'importe quelle tenue","Une tenue de sport sale","Une tenue de soirée","La tenue fait partie de l'image du magasin et de la sécurité."],
+[5,"Le « fond de caisse », c'est…","La monnaie placée dans la caisse en début de journée pour rendre la monnaie","Le tiroir du bas de la caisse","Les billets déchirés","Le salaire du caissier","Il est compté à l'ouverture et à la fermeture."],
+[5,"Un article coûte 7,40 €. Le client donne 10 €. Combien rendez-vous ?","2,60 €","3,60 €","2,40 €","3,40 €","10,00 − 7,40 = 2,60 €."],
+[5,"Les courses coûtent 23,75 €. Le client donne 50 €. Combien rendez-vous ?","26,25 €","27,25 €","26,75 €","23,25 €","50,00 − 23,75 = 26,25 €."],
+[5,"En fin de journée, comparer l'argent en caisse avec les ventes enregistrées, c'est…","Le contrôle de caisse (arrêté de caisse)","L'inventaire","Le facing","La démarque","On vérifie qu'il n'y a pas d'écart entre la caisse et les ventes."],
+[5,"Un client paie avec un billet de 50 €. Bonne pratique :","Vérifier le billet et le laisser visible jusqu'à la fin du rendu de monnaie","Le ranger tout de suite sous les autres","Ne pas le regarder","Le rendre au client","On évite ainsi les contestations (« Je vous avais donné 100 € ! »)."],
+[5,"À quoi sert le ticket de caisse pour le client ?","C'est une preuve d'achat (échange, garantie)","À rien","À noter ses courses","À payer la prochaine fois","Il faut le proposer au client et lui conseiller de le garder."],
+[5,"Pendant l'encaissement, on n'oublie pas…","Bonjour, le montant à payer, merci et au revoir","De téléphoner","De discuter avec le collègue d'à côté","De compter les clients dans la file","Le passage en caisse est le dernier contact : il doit rester accueillant."],
+[5,"Un article ne passe pas au scanner (code-barres illisible). Vous…","Saisissez le code à la main ou demandez le prix à un collègue, calmement","Le donnez gratuitement","Refusez de le vendre sans rien proposer","Inventez un prix","On trouve le bon prix sans faire attendre trop longtemps les clients."]
+ ]},
+ eg:{n:"Économie-Gestion",s:"Économie-Gestion",cats:[["Entreprises & organisations","build"],["Statuts juridiques","scale"],["Droit du travail","tie"],["Marché & mercatique","target"],["Gestion & comptabilité","chart"],["Économie & société","globe"]],q:[
+[0,"Selon l'INSEE, une entreprise de moins de 10 personnes (chiffre d'affaires ou bilan ≤ 2 M€) est…","Une microentreprise","Une ETI","Une grande entreprise","Une association","Les microentreprises font partie des PME."],
+[0,"Selon l'INSEE, une PME occupe…","Moins de 250 personnes","Moins de 50 personnes","Moins de 5 000 personnes","Plus de 5 000 personnes","S'ajoute une condition de chiffre d'affaires (≤ 50 M€) ou de bilan (≤ 43 M€)."],
+[0,"Selon l'INSEE, une entreprise d'au moins 5 000 salariés est…","Une grande entreprise (GE)","Une PME","Une microentreprise","Une ETI","Entre la PME et la grande entreprise se trouve l'ETI (entreprise de taille intermédiaire)."],
+[0,"Une association « loi 1901 » a un but…","Non lucratif : elle ne partage pas de bénéfices entre ses membres","Uniquement commercial","Politique obligatoirement","De vente en ligne","Elle peut réaliser des excédents, mais ils servent son projet."],
+[0,"Une banque appartient au secteur…","Tertiaire (services)","Primaire","Secondaire","Agricole","Primaire = ressources naturelles ; secondaire = transformation ; tertiaire = services."],
+[0,"Un agriculteur appartient au secteur…","Primaire","Secondaire","Tertiaire","Numérique","Le secteur primaire exploite les ressources naturelles (agriculture, pêche…)."],
+[0,"Les « parties prenantes » d'une entreprise, ce sont…","Tous ceux qui sont concernés par son activité : salariés, clients, fournisseurs, État…","Uniquement les actionnaires","Uniquement les clients","Les concurrents seulement","Chaque partie prenante a des attentes envers l'entreprise."],
+[0,"La finalité principale d'une entreprise privée est…","Produire des biens ou services et réaliser un bénéfice","Rendre un service public gratuit","Collecter les impôts","Ne jamais faire de bénéfice","Une organisation publique, elle, poursuit l'intérêt général."],
+[1,"Quel est le capital minimum d'une SA ?","37 000 €","1 €","7 500 €","100 000 €","La SA exige un capital minimum de 37 000 €, contrairement à la SARL et à la SAS."],
+[1,"Combien d'associés au maximum dans une SARL ?","100","2","7","Aucune limite","La SARL est la seule société dont le nombre d'associés est plafonné par la loi."],
+[1,"Une SARL avec un seul associé s'appelle…","Une EURL","Une SASU","Une SA","Une SNC","EURL = entreprise unipersonnelle à responsabilité limitée."],
+[1,"Une SAS avec un seul associé s'appelle…","Une SASU","Une EURL","Une EI","Une SCI","SASU = société par actions simplifiée unipersonnelle."],
+[1,"Quel est le capital minimum d'une SAS ?","Libre : 1 € minimum","37 000 €","10 000 €","5 000 €","Les associés fixent librement le montant du capital."],
+[1,"Dans une SARL, les associés sont responsables des dettes…","Dans la limite de leurs apports","Sur tous leurs biens personnels","Jamais, quoi qu'il arrive","Seulement s'ils sont plus de 10","C'est le sens de « responsabilité limitée »."],
+[1,"Combien d'actionnaires au minimum dans une SA non cotée en bourse ?","2","1","7","100","Il en faut 7 si la SA est cotée en bourse."],
+[1,"Dans une SA, les associés s'appellent…","Des actionnaires","Des sociétaires","Des salariés","Des clients","Ils détiennent des actions, qui représentent une part du capital."],
+[2,"Quelle est la durée légale du travail à temps complet ?","35 heures par semaine","39 heures par semaine","40 heures par semaine","48 heures par semaine","Elle s'applique à toutes les entreprises, quel que soit leur effectif."],
+[2,"Combien de jours de congés payés acquiert-on par mois de travail ?","2,5 jours ouvrables","1 jour","2 jours","5 jours","2,5 jours × 12 mois = 30 jours ouvrables."],
+[2,"Sur une année complète, un salarié a droit à…","5 semaines de congés payés (30 jours ouvrables)","4 semaines","6 semaines","3 semaines","Une convention collective peut prévoir plus."],
+[2,"Durée maximale initiale de la période d'essai d'un CDI pour un employé ou un ouvrier ?","2 mois","1 mois","3 mois","6 mois","3 mois pour un agent de maîtrise ou un technicien, 4 mois pour un cadre ; renouvelable une fois."],
+[2,"Que signifie CDI ?","Contrat à durée indéterminée","Contrat de durée intérimaire","Contrat d'insertion","Contrat de droit international","Le CDI est la forme normale et générale du contrat de travail."],
+[2,"Le salaire brut, c'est…","Le salaire avant déduction des cotisations sociales salariales","Le salaire versé sur le compte bancaire","Une prime exceptionnelle","Le salaire après les vacances","Brut − cotisations salariales = net."],
+[2,"Le document qui détaille chaque mois le salaire s'appelle…","Le bulletin de paie","Le contrat de travail","Le bon de commande","Le bilan","L'employeur doit le remettre au salarié à chaque paie."],
+[2,"Les heures travaillées à la demande de l'employeur au-delà de 35 h par semaine sont…","Des heures supplémentaires","Des heures perdues","Des congés payés","Des heures interdites","Elles donnent droit à une majoration ou à un repos compensateur."],
+[3,"Un marché, c'est la rencontre entre…","L'offre et la demande","Les salariés et l'employeur","L'État et les banques","Deux concurrents","L'offre vient des vendeurs, la demande des acheteurs."],
+[3,"Si la demande augmente et que l'offre reste stable, le prix a tendance à…","Augmenter","Baisser","Rester toujours identique","Disparaître","Quand un produit est plus demandé sans être plus produit, il devient plus rare, donc plus cher."],
+[3,"Un concurrent direct, c'est…","Une entreprise qui vend le même type de produit aux mêmes clients","Un fournisseur","Un client fidèle","Une banque","Exemple : deux magasins de chaussures dans la même rue."],
+[3,"Le cinéma et une plateforme de streaming sont des concurrents…","Indirects : produits différents pour un même besoin (se divertir)","Directs","Ils ne sont pas concurrents","Associés obligatoires","La concurrence indirecte répond au même besoin avec un autre produit."],
+[3,"La « cible » d'une entreprise, c'est…","Le groupe de clients qu'elle veut atteindre","Son chiffre d'affaires","Son logo","Son concurrent principal","On adapte le produit, le prix et la communication à la cible."],
+[3,"Une étude de marché sert à…","Mieux connaître la demande, la concurrence et l'environnement avant de décider","Payer moins d'impôts","Recruter des salariés","Fixer les congés","Elle réduit le risque d'erreur avant de lancer un produit ou d'ouvrir un commerce."],
+[3,"Le marketing mix (4P) : produit, prix, distribution et…","Communication","Personnel","Patrimoine","Paiement","En anglais : Product, Price, Place, Promotion."],
+[3,"Une « niche » de marché, c'est…","Un petit segment de clients aux besoins très particuliers","Le rayon pour animaux","Un marché en déclin","Une erreur de prix","Exemple : des chaussures de sport pour pieds très larges."],
+[4,"Le bénéfice d'une entreprise, c'est…","Produits − Charges, quand le résultat est positif","Le chiffre d'affaires","Le capital","Le salaire du dirigeant","Si les charges dépassent les produits, il y a une perte."],
+[4,"Le chiffre d'affaires, c'est…","Le montant total des ventes sur une période","Le bénéfice","Le capital social","La somme des salaires","Ne pas confondre : vendre beaucoup ne veut pas dire gagner beaucoup."],
+[4,"Laquelle est une charge pour l'entreprise ?","Les salaires versés","Les ventes de marchandises","Une subvention reçue","Les intérêts reçus","Une charge fait sortir de la richesse ; un produit en fait entrer."],
+[4,"Le document qui présente ce que l'entreprise possède et ce qu'elle doit est…","Le bilan","Le compte de résultat","Le bon de commande","Le bulletin de paie","Le bilan est une « photographie » du patrimoine à une date donnée."],
+[4,"Le compte de résultat présente…","Les charges et les produits d'une période, donc le bénéfice ou la perte","Le patrimoine de l'entreprise","La liste des clients","Le planning","C'est le « film » de l'activité sur l'année."],
+[4,"Qui supporte finalement le coût de la TVA ?","Le consommateur final","Le fournisseur seul","Le salarié","Le transporteur","L'entreprise collecte la TVA et la reverse à l'État."],
+[4,"Une facture doit notamment indiquer…","Le prix HT, le taux et le montant de TVA, et le prix TTC","Uniquement le prix TTC","Le salaire du vendeur","La marge réalisée","Ce sont des mentions obligatoires sur une facture entre professionnels."],
+[4,"Acheter un camion qui servira plusieurs années, c'est…","Un investissement (une immobilisation)","Une charge courante","Un salaire","Un produit","Il figure à l'actif du bilan."],
+[5,"Les « agents économiques », ce sont…","Les ménages, les entreprises, les administrations, les banques…","Uniquement les commerciaux","Les agents de sécurité","Les douaniers","Ils produisent, consomment, épargnent et échangent."],
+[5,"L'inflation, c'est…","La hausse générale et durable des prix","La baisse des prix","La hausse du prix d'un seul produit","La hausse du chômage","Elle fait baisser le pouvoir d'achat si les revenus n'augmentent pas autant."],
+[5,"Le PIB mesure…","La richesse produite dans un pays pendant une période","Le nombre d'habitants","Le montant de la dette","Le nombre d'entreprises","PIB = produit intérieur brut."],
+[5,"Que signifie RGPD ?","Règlement général sur la protection des données","Registre général des petites entreprises","Règle générale de prix et de distribution","Réseau général de paiement digital","Ce règlement européen encadre l'utilisation des données personnelles."],
+[5,"L'« e-réputation » d'une entreprise, c'est…","Son image sur Internet (avis, réseaux sociaux…)","Son chiffre d'affaires en ligne","Son adresse e-mail","Le nom de son site","Elle influence fortement les choix des clients."],
+[5,"La transition écologique pousse les entreprises à…","Réduire leur impact sur l'environnement (énergie, déchets, emballages)","Augmenter leurs déchets","Fermer toutes leurs boutiques","Supprimer leurs salariés","Elle touche la production, le transport et la consommation."],
+[5,"La RSE (responsabilité sociétale des entreprises), c'est…","Intégrer volontairement des préoccupations sociales et environnementales dans son activité","Un impôt sur les sociétés","Un type de contrat de travail","Une banque publique","Exemples : réduire ses déchets, améliorer les conditions de travail."],
+[5,"Le télétravail, c'est…","Travailler hors des locaux de l'employeur grâce au numérique","Travailler devant la télévision","Travailler la nuit","Travailler sans contrat","Il s'organise par accord ou charte dans l'entreprise."]
+ ]}
+};
+const ORDERK=["acc","mcv","epc","eg"];
+const TC=["#ff5e57","#3d8bff","#f5cf3a","#19b3a6","#a46bff","#ff9f2e"];
+const TN=["Équipe Rouge","Équipe Bleue","Équipe Jaune","Équipe Verte","Équipe Violette","Équipe Orange"];
+const L="ABCD";
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ico=n=>`<svg><use href="#i-${n}"/></svg>`;
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const BANK={};for(const k of ORDERK)BANK[k]=FIL[k].q.map((r,i)=>({id:i,cat:r[0],q:r[1],ok:r[2],bad:[r[3],r[4],r[5]],e:r[6]}));
+
+// plateau : 24 cases autour d'une grille 7×7
+const SQ=[];const HQ={2:0,6:1,10:2,14:3,18:4,22:5};const ORDER=[2,3,4,5,0,1];
+for(let i=0,k=0;i<24;i++){let x,y;if(i<=6){x=i;y=0}else if(i<=12){x=6;y=i-6}else if(i<=18){x=6-(i-12);y=6}else{x=0;y=6-(i-18)}
+ const t=(i===0||i===12)?{j:1}:HQ[i]!=null?{cat:HQ[i],hq:1}:{cat:ORDER[k++%6]};SQ.push({x,y,...t})}
+
+const KEY="trivialPro_LEGER";
+function fresh(n,fil){return{fil:fil||"acc",teams:Array.from({length:n},(_,i)=>({name:TN[i],pts:0,w:[],pos:0})),turn:0,used:[],t0:Date.now(),cfg:{timer:30,sound:true},bonus:[]}}
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.teams||!FIL[S.fil])S=fresh(4);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const F=()=>FIL[S.fil];
+// le « fromage » : 6 parts dans l'ordre des catégories, à partir du haut, dans le sens des aiguilles d'une montre
+function pie(w,ring,nw){let s=`<svg class="pie" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#0a2630" stroke="${ring}" stroke-width="8"/>`;
+ for(let k=0;k<6;k++){const a0=(k*60-90)*Math.PI/180,a1=((k+1)*60-90)*Math.PI/180,R=39;
+  s+=`<path class="${k===nw?"nw":""}" d="M50 50L${(50+R*Math.cos(a0)).toFixed(2)} ${(50+R*Math.sin(a0)).toFixed(2)}A${R} ${R} 0 0 1 ${(50+R*Math.cos(a1)).toFixed(2)} ${(50+R*Math.sin(a1)).toFixed(2)}Z" fill="${w.includes(k)?CC[k]:"#2b4b56"}" stroke="#0a2630" stroke-width="3" stroke-linejoin="round"/>`}
+ return s+"</svg>"}const CAT=i=>({n:F().cats[i][0],i:F().cats[i][1],c:CC[i]});
+
+// sons
+let ac;function tone(f,d=.15,type="sine",v=.12,w=0){if(!S.cfg.sound)return;try{ac=ac||new AudioContext();const t=ac.currentTime+w,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const sOk=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.25,"triangle",.14,i*.09));
+const sKo=()=>{tone(180,.5,"sawtooth",.1);tone(140,.6,"sawtooth",.08,.15)};
+const sWin=()=>[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.3,"square",.07,i*.13));
+function confetti(){if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;const b=document.createElement("div");b.className="conf";for(let i=0;i<90;i++){const p=document.createElement("i");p.style.left=Math.random()*100+"%";p.style.background=CC[i%6];p.style.animationDelay=Math.random()*.7+"s";p.style.animationDuration=2+Math.random()*1.6+"s";b.appendChild(p)}document.body.appendChild(b);setTimeout(()=>b.remove(),4500)}
+
+function pick(cat){const B=BANK[S.fil];let c=B.filter(b=>b.cat===cat&&!S.used.includes(b.id));if(!c.length){S.used=S.used.filter(id=>B[id].cat!==cat);c=B.filter(b=>b.cat===cat)}const q=c[Math.floor(Math.random()*c.length)];S.used.push(q.id);return q}
+
+let view="home";
+function show(v){view=v;for(const id of ["Home","Board","Bank"])$("#v"+id).classList.toggle("hide",id.toLowerCase()!==v);({home:rHome,board:rBoard,bank:rBank})[v]();scrollTo(0,0)}
+
+// ===== Accueil =====
+let pendingFil=null;
+const started=()=>S.teams.some(t=>t.pts>0||t.pos>0);
+function rHome(){
+ $("#fils").innerHTML=ORDERK.map(k=>{const f=FIL[k];return `<button class="fil" data-f="${k}" aria-pressed="${S.fil===k}"><b>${esc(f.n)}</b><small>${f.q.length} questions</small><div class="chips">${f.cats.map((c,i)=>`<span style="background:${CC[i]}">${esc(c[0])}</span>`).join("")}</div>${S.fil===k?'<span class="ok">✓ Filière choisie</span>':""}</button>`}).join("");
+ $("#filWarn").innerHTML=pendingFil?`<div class="warn" style="margin-top:12px"><span>Une partie est en cours. Passer à <b>${esc(FIL[pendingFil].s)}</b> remet les pions, les camemberts et les scores à zéro.</span><button class="btn-acc" id="fOk">Oui, changer de filière</button><button class="btn-ghost" id="fNo">Annuler</button></div>`:"";
+ if(pendingFil){$("#fOk").onclick=()=>{setFil(pendingFil);pendingFil=null;rHome()};$("#fNo").onclick=()=>{pendingFil=null;rHome()}}
+ $("#nTeams").innerHTML=[2,3,4,5,6].map(n=>`<button aria-pressed="${S.teams.length===n}" data-n="${n}">${n}</button>`).join("");
+ $("#teamEd").innerHTML=S.teams.map((t,i)=>`<div class="trow"><span class="dot" style="background:${TC[i]}"></span><input data-i="${i}" value="${esc(t.name)}" aria-label="Nom de l'équipe ${i+1}" maxlength="28"></div>`).join("");
+ $("#tSel").innerHTML=[[20,"20 s"],[30,"30 s"],[45,"45 s"],[0,"Sans"]].map(([v,l])=>`<button aria-pressed="${S.cfg.timer===v}" data-t="${v}">${l}</button>`).join("");
+}
+function setFil(k){const names=S.teams.map(t=>t.name),cfg=S.cfg;S=fresh(names.length,k);S.cfg=cfg;S.teams.forEach((t,i)=>t.name=names[i]);dieVal="?";save()}
+$("#fils").onclick=e=>{const b=e.target.closest("[data-f]");if(!b||b.dataset.f===S.fil)return;if(started())pendingFil=b.dataset.f;else setFil(b.dataset.f);rHome()};
+$("#nTeams").onclick=e=>{const n=+e.target.dataset.n;if(!n)return;while(S.teams.length<n){const i=S.teams.length;S.teams.push({name:TN[i],pts:0,w:[],pos:0})}S.teams.length=n;S.turn%=n;save();rHome()};
+$("#teamEd").oninput=e=>{const i=e.target.dataset.i;if(i!=null){S.teams[i].name=e.target.value||("Équipe "+(+i+1));save()}};
+$("#tSel").onclick=e=>{const t=e.target.dataset.t;if(t==null)return;S.cfg.timer=+t;save();rHome()};
+$("#bReset").onclick=()=>{setFil(S.fil);pendingFil=null;rHome()};
+$("#goBoard").onclick=()=>show("board");
+$("#bHome").onclick=()=>{closeQ();show("home")};$("#bBank").onclick=()=>{closeQ();bFil=S.fil;show("bank")};
+
+// ===== Plateau =====
+let busy=false,dieVal="?";
+function rBoard(){
+ const T=S.teams,cur=T[S.turn];
+ $("#board").innerHTML=SQ.map((s,i)=>{const st=`grid-column:${s.x+1};grid-row:${s.y+1};`+(s.j?"":`background:${CC[s.cat]}`);
+  const pw=T.map((t,ti)=>t.pos===i?`<span class="pawn${ti===S.turn?" cur":""}" title="${esc(t.name)}">${pie(t.w,TC[ti])}</span>`:"").join("");
+  return `<div class="sq${s.hq?" hq":""}${s.j?" joker":""}" style="${st}" title="${s.j?"Joker":esc(CAT(s.cat).n)}">${ico(s.j?"joker":CAT(s.cat).i)}<span class="lbl">${s.j?"Joker":s.hq?"Camembert":""}</span><div class="pawns">${pw}</div></div>`}).join("")+
+ `<div class="hub"><h2>Trivial Pro</h2><div class="fn">${esc(F().n)} · LEGER Isabelle</div><div class="who" style="background:${TC[S.turn]}"><span class="whp">${pie(cur.w,"#0a2630")}</span>À vous : ${esc(cur.name)}</div><div class="die" id="die">${dieVal}</div><button class="btn-acc rollb" id="roll" ${busy?"disabled":""}>Lancer le dé</button><div class="legend">${F().cats.map((c,i)=>`<span><i style="background:${CC[i]}"></i>${esc(c[0])}</span>`).join("")}</div></div>`;
+ $("#roll").onclick=roll;
+ $("#scores").innerHTML=T.map((t,i)=>`<div class="score${i===S.turn?" cur":""}"><div class="scp" title="${t.w.map(k=>esc(F().cats[k][0])).join(", ")||"Aucun camembert"}">${pie(t.w,TC[i])}</div><div class="scr"><div class="nm"><span class="dot" style="background:${TC[i]}"></span>${esc(t.name)}<span class="pts">${t.pts}</span></div><span class="nb">${t.w.length}/6 parts du fromage</span><div class="adj"><button data-a="${i}" data-d="-1" aria-label="Retirer un point">−1</button><button data-a="${i}" data-d="1" aria-label="Ajouter un point">+1</button></div></div></div>`).join("");
+}
+$("#scores").onclick=e=>{const b=e.target.closest("[data-a]");if(!b)return;S.teams[b.dataset.a].pts=Math.max(0,S.teams[b.dataset.a].pts+ +b.dataset.d);save();rBoard()};
+$("#toPod").onclick=()=>podium();
+async function roll(){if(busy)return;busy=true;const d=$("#die");$("#roll").disabled=true;d.classList.add("roll");
+ for(let k=0;k<12;k++){d.textContent=1+Math.floor(Math.random()*6);tone(600+k*40,.04,"square",.05);await sleep(70)}
+ const v=1+Math.floor(Math.random()*6);dieVal=v;d.textContent=v;d.classList.remove("roll");await sleep(350);
+ const t=S.teams[S.turn];for(let k=0;k<v;k++){t.pos=(t.pos+1)%24;rBoard();$("#roll").disabled=true;tone(440+k*60,.06,"triangle",.08);await sleep(230)}
+ save();const s=SQ[t.pos];await sleep(250);if(view!=="board"){busy=false;return}if(s.j)chooseCat();else ask(s.cat,!!s.hq)}
+function chooseCat(){openQ(`<div class="qhead" style="background:#fff">${ico("joker")}<h3>Joker : choisissez la catégorie</h3></div><div class="qbody"><div class="catpick">${F().cats.map((c,i)=>`<button data-c="${i}" style="background:${CC[i]}">${ico(c[1])}${esc(c[0])}</button>`).join("")}</div></div>`);
+ $("#qbox").querySelector(".catpick").onclick=e=>{const b=e.target.closest("[data-c]");if(b)ask(+b.dataset.c,false)}}
+
+let Cq=null,tmr=null;
+function openQ(h){$("#qbox").innerHTML=h;$("#ovQ").classList.remove("hide")}
+function closeQ(){$("#ovQ").classList.add("hide");clearInterval(tmr);Cq=null;busy=false}
+function ask(cat,hq){const q=pick(cat);const opts=shuffle([q.ok,...q.bad]);Cq={q,cat,hq,opts,ok:opts.indexOf(q.ok),rev:false};save();
+ const c=CAT(cat),t=S.teams[S.turn];
+ openQ(`<div class="qhead" style="background:${c.c}">${ico(c.i)}<h3>${esc(c.n)}${hq?" · Case Camembert !":""}</h3><span class="chip">${esc(t.name)}</span><span class="chip" id="tl">${S.cfg.timer||"∞"}</span></div><div class="tbar"><i id="tb"></i></div>
+ <div class="qbody"><div class="qtext">${esc(q.q)}</div><div class="ans" id="ans">${opts.map((o,i)=>`<button class="an" data-i="${i}"><b>${L[i]}</b><span>${esc(o)}</span></button>`).join("")}</div><div id="after"></div>
+ <div class="qfoot" id="qf"><span class="hint">Cliquez sur la réponse donnée par l'équipe (ou touches A B C D)</span><button class="btn-ghost sp" id="nobody">Pas de réponse : révéler</button></div></div>`);
+ $("#ans").onclick=e=>{const b=e.target.closest("[data-i]");if(b)answer(+b.dataset.i)};$("#nobody").onclick=()=>answer(-1);
+ clearInterval(tmr);if(S.cfg.timer){const end=Date.now()+S.cfg.timer*1000;let last=-1;tmr=setInterval(()=>{const left=Math.max(0,end-Date.now()),s=Math.ceil(left/1000);const tb=$("#tb"),tl=$("#tl");if(!tb){clearInterval(tmr);return}tb.style.width=left/(S.cfg.timer*10)+"%";tl.textContent=s;if(s!==last&&s<=5&&s>0)tone(880,.06,"square",.06);last=s;if(!left){clearInterval(tmr);tl.textContent="Temps !";sKo()}},200)}}
+function answer(i){if(!Cq||Cq.rev)return;Cq.rev=true;clearInterval(tmr);const good=i===Cq.ok,t=S.teams[S.turn];
+ document.querySelectorAll("#ans .an").forEach((b,k)=>{if(k===Cq.ok)b.classList.add("ok");else if(k===i)b.classList.add("ko")});
+ let msg="",gained=false;if(good){const g=Cq.hq?2:1;t.pts+=g;msg=`Bravo ! +${g} point${g>1?"s":""} pour ${esc(t.name)}`;
+  if(Cq.hq&&!t.w.includes(Cq.cat)){t.w.push(Cq.cat);gained=true;msg+=` · Camembert « ${esc(CAT(Cq.cat).n)} » gagné !`}
+  if(t.w.length===6&&!S.bonus.includes(S.turn)){S.bonus.push(S.turn);t.pts+=5;msg+=" · LES 6 CAMEMBERTS ! Bonus +5";sWin();confetti()}else sOk()}
+ else{msg=i<0?"Pas de réponse…":"Raté !";sKo()}
+ save();
+ const others=S.teams.map((x,k)=>k!==S.turn?`<button data-r="${k}" style="background:${TC[k]};color:#0a2630;font-weight:800">+1 ${esc(x.name)}</button>`:"").join("");
+ $("#after").innerHTML=`<div class="expl${good?"":" bad"}">${gained?`<div class="gain">${pie(t.w,TC[S.turn],Cq.cat)}</div>`:""}<div class="verdict">${msg}</div>${good?"":`Bonne réponse : <b>${L[Cq.ok]}. ${esc(Cq.q.ok)}</b><br>`}${esc(Cq.q.e)}</div>`;
+ $("#qf").innerHTML=(good?"":`<span class="hint">Rebond :</span>${others}`)+`<button class="btn-acc sp" id="nxt">Équipe suivante ▶</button>`;
+ $("#qf").onclick=e=>{const r=e.target.closest("[data-r]");if(r&&!r.disabled){S.teams[r.dataset.r].pts++;save();r.disabled=true;r.textContent="✓ "+r.textContent;sOk()}};
+ $("#nxt").onclick=next;$("#nxt").focus()}
+function next(){closeQ();S.turn=(S.turn+1)%S.teams.length;dieVal="?";save();rBoard()}
+
+// ===== Podium =====
+function closeX(){$("#ovX").classList.add("hide")}
+function podium(){const r=S.teams.map((t,i)=>({...t,i})).sort((a,b)=>b.pts-a.pts);
+ $("#ovX").innerHTML=`<div class="podium"><h2>Le podium</h2><p class="hint" style="margin:0">${esc(F().n)} · LEGER Isabelle</p>${r.map((t,k)=>`<div class="pr${k===0?" first":""}"><span class="rk">${k+1}</span><span class="prp">${pie(t.w,TC[t.i])}</span>${esc(t.name)}<span class="p">${t.pts} pts</span></div>`).join("")}<button class="btn-acc" id="xClose">Fermer</button></div>`;
+ $("#xClose").onclick=closeX;$("#ovX").classList.remove("hide");sWin();confetti()}
+$("#bPodium").onclick=podium;
+
+// ===== Corrigé =====
+let bFil=S.fil,bf=-1;
+function rBank(){
+ $("#bankFil").innerHTML=ORDERK.map(k=>`<button aria-pressed="${bFil===k}" data-k="${k}">${esc(FIL[k].s)}</button>`).join("");
+ const f=FIL[bFil];
+ $("#bankF").innerHTML=`<button aria-pressed="${bf<0}" data-f="-1">Toutes les catégories</button>`+f.cats.map((c,i)=>`<button aria-pressed="${bf===i}" data-f="${i}" style="border-left:6px solid ${CC[i]}">${esc(c[0])}</button>`).join("");
+ $("#bankL").innerHTML=BANK[bFil].filter(b=>bf<0||b.cat===bf).map(b=>`<div class="bq" style="border-color:${CC[b.cat]}"><div class="meta">${esc(f.cats[b.cat][0])}</div><div class="q">${esc(b.q)}</div><div class="good">✓ ${esc(b.ok)}</div><div class="wrong">✗ ${b.bad.map(esc).join(" · ")}</div><div>${esc(b.e)}</div></div>`).join("")}
+$("#bankFil").onclick=e=>{const b=e.target.closest("[data-k]");if(b){bFil=b.dataset.k;bf=-1;rBank()}};
+$("#bankF").onclick=e=>{const b=e.target.closest("[data-f]");if(b){bf=+b.dataset.f;rBank()}};
+
+// ===== Barre du haut =====
+const sb=()=>$("#bSound").textContent="Son : "+(S.cfg.sound?"oui":"non");sb();
+$("#bSound").onclick=()=>{S.cfg.sound=!S.cfg.sound;save();sb()};
+$("#bFull").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+setInterval(()=>{const s=Math.floor((Date.now()-S.t0)/1000);$("#clock").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0")},1000);
+$("#clock").onclick=()=>{S.t0=Date.now();save()};
+
+document.addEventListener("keydown",e=>{if(e.target.tagName==="INPUT")return;const k=e.key.toUpperCase(),i=L.indexOf(k);
+ if(!$("#ovX").classList.contains("hide")){if(e.key==="Escape")closeX();return}
+ if(Cq){if(i>=0&&k.length===1&&!Cq.rev)answer(i);else if(e.key==="Enter"&&Cq.rev){e.preventDefault();next()}return}
+ if(view==="board"&&e.key===" "){e.preventDefault();roll()}});
+
+show("home");
+}
+</script>
+</body>
+</html>
